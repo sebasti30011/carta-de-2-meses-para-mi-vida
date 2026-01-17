@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta de Amor 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+    }
+
+    button {
+      padding: 16px 34px;
+      font-size: 18px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+    }
+
+    .carta {
+      display: none;
+      max-width: 520px;
+      background: white;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      animation: aparecer 1.3s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.85); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .carta p {
+      font-size: 17px;
+      line-height: 1.65;
+      color: #333;
+    }
+
+    .firma {
+      margin-top: 22px;
+      font-weight: bold;
+      color: #ff4d6d;
+      text-align: center;
+    }
+
+    /* 💗 Corazones tipo globos */
+    .heart-balloon {
+      position: absolute;
+      bottom: -60px;
+      font-size: 32px;
+      opacity: 0.85;
+      animation: flotar 10s linear forwards;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.2));
+    }
+
+    @keyframes flotar {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <button id="abrirBtn">Abrir carta 💌</button>
+
+    <div class="carta" id="carta">
+      <p>
+        ns cómo explicar lo mucho que significas para mí en tan poco tiempo.
+        En solo dos meses lograste hacerte parte de mis días, de mis pensamientos
+        y de mi corazón, como si siempre hubieras estado ahí.
+      </p>
+
+      <p>
+        Gracias por cada risa sincera, cada mensaje que alegra mis días y cada
+        momento compartido que guardo con cariño. Puede que el tiempo no sea eterno,
+        pero lo que siento es real, bonito y nace desde lo más honesto de mí.
+      </p>
+
+      <p>
+        Quiero seguir sumando momentos contigo, seguir aprendiendo juntos,
+        cuidándonos en lo bueno y en lo difícil, y eligiéndonos cada día sin dudas.
+      </p>
+
+      <p class="firma">
+        Felices 2 meses, mi amor. 💗
+      </p>
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="musica" src="te_amo_y_mas.mp3" preload="auto"></audio>
+
+  <script>
+    const boton = document.getElementById("abrirBtn");
+    const carta = document.getElementById("carta");
+    const musica = document.getElementById("musica");
+
+    boton.addEventListener("click", () => {
+      boton.style.display = "none";
+      carta.style.display = "block";
+
+      musica.volume = 0;
+      musica.play().then(() => fadeIn());
+
+      globosCorazon();
+    });
+
+    function fadeIn() {
+      let v = 0;
+      const i = setInterval(() => {
+        v += 0.02;
+        musica.volume = Math.min(v, 1);
+        if (v >= 1) clearInterval(i);
+      }, 120);
+    }
+
+    function globosCorazon() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart-balloon";
+        heart.textContent = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (28 + Math.random() * 24) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+      }, 600);
+    }
+  </script>
+
+</body>
+</html>
